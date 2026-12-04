@@ -1,0 +1,238 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+@import url('https://fonts.cdnfonts.com/css/sinethar');
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "leaflet.markercluster/dist/MarkerCluster.css";
+@import "leaflet.markercluster/dist/MarkerCluster.Default.css";
+
+@theme {
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Satoshi", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script: "Sinethar", cursive;
+  
+  --color-island-green: #1F3D36; /* Luxury Dark Green */
+  --color-island-emerald: #10b981; /* Fresh Emerald */
+  --color-island-coral: #f472b6; /* Hot Pink/Coral */
+  --color-island-sunset: #f59e0b; /* Sunny Yellow */
+  --color-island-ocean: #06b6d4; /* Turquoise */
+  --color-island-volcanic: #0a0a0a; /* True Dark */
+  --color-island-accent: #eaff00; /* Neon Yellow */
+  --color-island-cream: #f8fafc; /* Clean Neutral Slate-50 */
+  --color-island-sand: #f1f5f9; /* Soft Slate-100 */
+  --color-island-warm-cream: #fefcf5; /* Warm off-white */
+  
+  /* ── Tropical / Pastel Travel App Theme ── */
+  --color-tropic-green: #2D6A4F;
+  --color-tropic-emerald: #52B788;
+  --color-tropic-sage: #95D5B2;
+  --color-tropic-ocean: #48C9B0;
+  --color-tropic-teal: #14B8A6;
+  --color-tropic-coral: #FF8A65;
+  --color-tropic-terracotta: #E07A5F;
+  --color-tropic-sand: #F5E6D3;
+  --color-tropic-cream: #FEFCF3;
+  --color-tropic-sky: #E0F2FE;
+  --color-tropic-sunset: #FFD166;
+  --color-tropic-lavender: #C4B5FD;
+  --color-tropic-rose: #F43F5E;
+  --color-tropic-deep: #0F766E;
+  --color-tropic-warm: #FFF7ED;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-island-green bg-white antialiased selection:bg-island-emerald/20 selection:text-island-emerald;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight font-bold text-island-volcanic;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility emerald-gradient {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+@utility forest-gradient {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+@utility lush-gradient {
+  background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+}
+
+@utility ocean-gradient {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+}
+
+@utility volcanic-gradient {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+@utility island-gradient {
+  background: linear-gradient(135deg, #10b981 0%, #10b981 100%);
+}
+
+@utility coral-gradient {
+  background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+}
+
+@utility sunset-gradient {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+@utility accent-gradient {
+  background: linear-gradient(135deg, #eaff00 0%, #d4ff00 100%);
+}
+
+@utility tropic-sunset-gradient {
+  background: linear-gradient(135deg, #FFD166 0%, #FF8A65 100%);
+}
+
+@utility tropic-ocean-gradient {
+  background: linear-gradient(135deg, #48C9B0 0%, #0F766E 100%);
+}
+
+@utility tropic-sky-gradient {
+  background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+}
+
+@utility tropic-warm-gradient {
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+}
+
+@utility tropic-sand-gradient {
+  background: linear-gradient(135deg, #F5E6D3 0%, #EDD5B5 100%);
+}
+
+@utility tropic-mint-gradient {
+  background: linear-gradient(135deg, #95D5B2 0%, #52B788 100%);
+}
+
+/* Travel App Glassmorphism */
+.tropic-glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.tropic-glass-dark {
+  background: rgba(45, 106, 79, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.tropic-shadow {
+  box-shadow: 0 8px 32px rgba(45, 106, 79, 0.08);
+}
+
+.tropic-shadow-lg {
+  box-shadow: 0 12px 48px rgba(45, 106, 79, 0.12);
+}
+
+.tropic-shadow-xl {
+  box-shadow: 0 20px 60px rgba(45, 106, 79, 0.15);
+}
+
+/* ── Design System Tokens (mobile UI kit) ── */
+:root {
+  --bg: #ffffff;
+  --text: #0B1220;
+  --muted: #6B7280;
+  --accent-start: #52B788;
+  --accent-end: #38A6D6;
+  --accent-soft: #7CE6C3;
+  --card-radius: 24px;
+  --phone-radius: 36px;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-blur: blur(18px);
+  --shadow-sm: 0 8px 24px rgba(8, 12, 20, 0.06);
+  --shadow-lg: 0 20px 50px rgba(8, 12, 20, 0.12);
+}
+
+.btn-primary {
+  @apply bg-island-green text-white shadow-xl shadow-island-green/30 hover:shadow-island-green/50 active:scale-95 transition-all duration-300 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2;
+}
+
+.btn-secondary {
+  @apply bg-white border-2 border-emerald-100 text-island-green hover:border-island-emerald/50 hover:bg-island-cream active:scale-95 transition-all duration-300 font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2;
+}
+
+.btn-volcanic {
+  @apply bg-island-green text-white border border-white/10 shadow-xl hover:shadow-island-green/40 active:scale-95 transition-all duration-300 font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2;
+}
+
+.premium-shadow {
+  box-shadow: 0 20px 50px -12px rgba(31, 61, 54, 0.1);
+}
+
+.card-hover {
+  @apply transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.02] hover:-translate-y-2 hover:shadow-2xl hover:shadow-island-green/10;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(31, 61, 54, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Neumorphism */
+.neumorph {
+  box-shadow: 8px 8px 16px rgba(31, 61, 54, 0.06), -8px -8px 16px rgba(255, 255, 255, 0.8);
+}
+
+.neumorph-sm {
+  box-shadow: 4px 4px 8px rgba(31, 61, 54, 0.06), -4px -4px 8px rgba(255, 255, 255, 0.8);
+}
+
+.neumorph-inset {
+  box-shadow: inset 4px 4px 8px rgba(31, 61, 54, 0.06), inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Leaflet Popup Customization */
+.leaflet-popup-content-wrapper {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 1px solid #dcfce7 !important;
+  border-radius: 2rem !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 25px 50px -12px rgba(6, 78, 59, 0.15) !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: auto !important;
+}

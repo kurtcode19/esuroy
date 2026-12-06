@@ -45,6 +45,18 @@
 
 ---
 
+## Interface Showcase
+
+<p align="center">
+  <img src="docs/screenshots/01-home.png" alt="eSuroy Smart Tourism OS — Home Hero" width="100%" />
+</p>
+
+| Island Stays & Accommodations (`/stay`) | Gemini AI Trip Planner (`/planner`) |
+| :---: | :---: |
+| ![Island Stays](docs/screenshots/02-stay.png) | ![AI Trip Planner](docs/screenshots/03-planner.png) |
+
+---
+
 ## Core Ecosystem & Highlights
 
 ### For Tourists

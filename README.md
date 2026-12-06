@@ -30,6 +30,21 @@
 
 ---
 
+## Project Highlights
+
+| | |
+| :--- | :--- |
+| **Role** | Project Lead & Full-Stack Developer — Internix IT Solutions |
+| **Category** | Civic Tech & Smart Tourism OS (Web · PWA · Capacitor Android) |
+| **Core Stack** | React 19, TypeScript, Tailwind CSS 4, Firebase / Firestore, Gemini AI, Leaflet, Capacitor 8 |
+| **Engineering Focus** | Multi-role Tourist, MSME & LGU portals shipped from one unified web/PWA/Android codebase |
+
+- **Smart Tourist Experience**: Interactive Leaflet island map with marker clustering, room-level overlap-safe bookings, Gemini AI trip planner, and auto-provisioned QR Digital Tourist Passes.
+- **Local MSME Operations**: Self-service business claiming, booking approval workflows, inventory management, review moderation, and Recharts revenue analytics.
+- **LGU Port & Safety Command**: Live QR check-in/departure scanning at ports, GPS-tagged SOS incident tracking, business verification registry, and one-click CSV reports.
+
+---
+
 ## Core Ecosystem & Highlights
 
 ### For Tourists
